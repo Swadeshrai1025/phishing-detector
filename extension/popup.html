@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    #url-display {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 16px;
+      word-break: break-all;
+    }
+
+    #result-box {
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #result-icon { font-size: 32px; }
+
+    #result-label {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    #result-confidence {
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .safe    { border-color: #22c55e !important; }
+    .safe    #result-label { color: #22c55e; }
+
+    .danger  { border-color: #ef4444 !important; }
+    .danger  #result-label { color: #ef4444; }
+
+    .loading { border-color: #facc15 !important; }
+    .loading #result-label { color: #facc15; }
+
+    #check-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #check-btn:hover { background: #1d4ed8; }
+    #check-btn:disabled { background: #333; cursor: not-allowed; }
+
+    #reasons-box {
+  margin-top: 12px;
+  display: none;
+}
+
+#reasons-box h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.reason-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #1a1a1a;
+  border: 1px solid #3f1010;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #f87171;
+  line-height: 1.4;
+}
+
+.reason-item span { font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <h1>🛡️ Phishing Detector</h1>
+  <div id="url-display">Loading URL...</div>
+
+  <div id="result-box">
+    <div id="result-icon">🔍</div>
+    <div id="result-label">Click to scan</div>
+    <div id="result-confidence"></div>
+  </div>
+
+  <button id="check-btn">Check This Site</button>
+  <div id="reasons-box">
+  <h2>⚠️ Red flags found</h2>
+  <div id="reasons-list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
